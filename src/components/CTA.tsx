@@ -1,13 +1,13 @@
+import { motion } from "framer-motion";
 import { ArrowRightIcon } from "lucide-react";
 import { GhostButton } from "./Buttons";
-import { motion } from "framer-motion";
 
 export default function CTA() {
   return (
-    <section className="py-20 2xl:pb-32 px-4">
+    <section className="py-24 2xl:pb-32 px-4">
       <div className="container mx-auto max-w-3xl">
-        <div className="rounded-3xl bg-linear-to-b from-violet-900/20 to-violet-900/5 border border-violet-500/20 p-12 md:p-16 text-center relative overflow-hidden">
-          <div className="absolute inset-0 bg-[url('/noise.svg')] opacity-20" />
+        <div className="rounded-2xl bg-white/5 border border-white/10 p-8 md:p-12 text-center relative overflow-hidden">
+          <div className="absolute inset-0 bg-[url('/noise.svg')] opacity-10" />
           <div className="relative z-10">
             <motion.h2
               className="text-2xl sm:text-4xl font-semibold mb-6"
@@ -21,11 +21,13 @@ export default function CTA() {
                 mass: 1,
               }}
             >
-              Experience Premium & Reliable Products – Built to Last, Designed
-              to Impress
+              Smart <br />
+              <span className="bg-clip-text text-3xl text-transparent bg-linear-to-r from-[var(--accent)] to-indigo-400">
+                Office Solutions
+              </span>
             </motion.h2>
             <motion.p
-              className="max-sm:text-sm text-slate-400 mb-10 max-w-xl mx-auto"
+              className="max-sm:text-sm text-[var(--muted)] mb-8 max-w-xl mx-auto"
               initial={{ y: 60, opacity: 0 }}
               whileInView={{ y: 0, opacity: 1 }}
               viewport={{ once: true }}
@@ -37,12 +39,7 @@ export default function CTA() {
                 delay: 0.2,
               }}
             >
-              Discover the difference with Brand SphereX. 🌟 Our products are
-              expertly crafted for your everyday needs, combining durability,
-              style, and performance. From design to function, every detail is
-              made to impress and built to stand the test of time. 💎 Experience
-              the quality you truly deserve — reliable solutions that elevate
-              your daily life.
+              Discover ergonomic desks that transform your home office. Premium craftsmanship at accessible prices. From minimalist designs to spacious L-shapes, find the perfect fit for your space and budget.
             </motion.p>
             <motion.div
               initial={{ y: 60, opacity: 0 }}
@@ -56,11 +53,9 @@ export default function CTA() {
                 delay: 0.3,
               }}
             >
-              <a href="https://amzn.to/3M9AolC">
-                <GhostButton className="px-8 py-3 gap-2">
-                  Start your Shoping <ArrowRightIcon size={20} />
-                </GhostButton>
-              </a>
+              <GhostButton className="px-8 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-[var(--fg)] font-medium backdrop-blur-sm border border-white/10 transition-all duration-300">
+                Explore Desks <ArrowRightIcon size={20} />
+              </GhostButton>
             </motion.div>
           </div>
         </div>

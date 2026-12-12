@@ -7,10 +7,10 @@ export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
 
   const navLinks = [
-    { name: "Home", href: "/#" },
-    { name: "Beauty & Personal Care", href: "/#beauty-personal-care" },
-    { name: "Home & Kitchen", href: "/#home-kitchen" },
-    { name: "FAQ", href: "/#faq" },
+    { name: "Home", href: "/#home" },
+    { name: "Desks", href: "/#desks" },
+    { name: "Features", href: "/#features" },
+    { name: "Pricing", href: "/#pricing" },
   ];
 
   return (
@@ -31,7 +31,7 @@ export default function Navbar() {
             <a
               href={link.href}
               key={link.name}
-              className="hover:text-white transition"
+              className="hover:text-[var(--accent)] transition"
             >
               {link.name}
             </a>
@@ -61,7 +61,7 @@ export default function Navbar() {
 
         <button
           onClick={() => setIsOpen(false)}
-          className="font-medium text-gray-300 hover:text-white transition"
+          className="font-medium text-gray-300 hover:text-[var(--accent)] transition"
         >
           Sign in
         </button>
