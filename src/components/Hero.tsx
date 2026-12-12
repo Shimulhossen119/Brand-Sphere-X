@@ -1,270 +1,270 @@
 import { motion } from "framer-motion";
-import { CheckIcon, PlayIcon, ZapIcon } from "lucide-react";
-import amazonLogo from "../assets/amazon.png";
-import hero from "../assets/Lorace1.jpg";
+import { HeartIcon, SearchIcon } from "lucide-react";
+
+const navLinks = [
+  { name: "Home", href: "/" },
+  { name: "Listings", href: "/#listings" },
+  { name: "Services", href: "/#services" },
+  { name: "Favorites", href: "/#favorites" },
+  { name: "Blog", href: "/#blog" },
+  { name: "About Us", href: "/#about" },
+];
+
+const searchFilters = [
+  {
+    id: "location",
+    label: "Location",
+    placeholder: "New York, USA",
+    icon: <span className="text-xs">📍</span>,
+  },
+  {
+    id: "type",
+    label: "Property Type",
+    placeholder: "Any Type",
+    icon: <span className="text-xs">🏠</span>,
+  },
+  {
+    id: "price",
+    label: "Price Range",
+    placeholder: "$1,000 - $5,000",
+    icon: <span className="text-xs">💰</span>,
+  },
+];
 
 export default function Hero() {
-  const trustedUserImages = [
-    "https://images.unsplash.com/photo-1633332755192-727a05c4013d?w=50",
-    "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=50",
-    "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=50&h=50&fit=crop",
-  ];
-
-  const galleryStripImages = [
-    "https://res.cloudinary.com/qtkgnsd3/image/upload/v1791209615/La_Roche-Posay_Toleriane_Double_Repair_Moisturizer___Daily_Face_Cream_pamt3a.jpg",
-    "https://res.cloudinary.com/qtkgnsd3/image/upload/v1791209627/La_Roche_2_nn5stt.jpg?q=80&w=100",
-    "https://res.cloudinary.com/qtkgnsd3/image/upload/v1791209614/La_Roche_3_unz31n.jpg?q=80&w=100",
-  ];
-
-  const trustedLogosText = [
-    "Startups",
-    "Scale-ups",
-    "Founders",
-    "Global teams",
-    "Creative brands",
-  ];
-
   return (
     <>
-      <section id="home" className="relative z-10">
-        <div className="max-w-6xl mx-auto px-4 min-h-screen max-md:w-screen max-md:overflow-hidden pt-32 md:pt-26 flex items-center justify-center">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
-            <div className="text-left">
-              <motion.a
-                href=""
-                className="inline-flex items-center gap-3 pl-3 pr-4 py-1.5 rounded-full bg-white/10 mb-6 justify-start"
-                initial={{ y: 60, opacity: 0 }}
-                whileInView={{ y: 0, opacity: 1 }}
-                viewport={{ once: true }}
-                transition={{
-                  type: "spring",
-                  stiffness: 250,
-                  damping: 70,
-                  mass: 1,
-                }}
-              >
-                <div className="flex -space-x-2">
-                  {trustedUserImages.map((src, i) => (
-                    <img
-                      key={i}
-                      src={src}
-                      alt={`Client ${i + 1}`}
-                      className="size-6 rounded-full border border-black/50"
-                      width={40}
-                      height={40}
-                    />
-                  ))}
-                </div>
-                <span className="text-xs text-gray-200/90">
-                  Trusted by 50,000+ Happy Customers
-                </span>
-              </motion.a>
+      {/* Navbar */}
+      <motion.nav
+        className="fixed top-0 left-0 right-0 z-50 px-6 py-4"
+        initial={{ y: -100, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ type: "spring", stiffness: 250, damping: 70, mass: 1 }}
+      >
+        <div className="max-w-6xl mx-auto flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <svg
+              className="w-7 h-7 text-black"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3" />
+            </svg>
+            <div>
+              <div className="font-bold text-xl tracking-tight">Nestoria</div>
+              <div className="text-[10px] uppercase tracking-widest text-gray-500">Live Elevated</div>
+            </div>
+          </div>
 
+          <div className="hidden md:flex items-center gap-8 text-sm font-medium text-gray-600">
+            {navLinks.map((link) => (
+              <a
+                key={link.name}
+                href={link.href}
+                className="hover:text-black transition-colors"
+              >
+                {link.name}
+              </a>
+            ))}
+          </div>
+
+          <div className="flex items-center gap-4">
+            <button className="p-2 rounded-full hover:bg-gray-100 transition-colors">
+              <HeartIcon className="w-5 h-5 text-black" />
+            </button>
+            <button className="bg-black text-white px-5 py-2.5 rounded-full text-sm font-medium hover:bg-gray-800 transition-colors">
+              Get Started
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      {/* Hero Section */}
+      <section id="home" className="relative z-10 pt-32 pb-20">
+        <div className="max-w-7xl mx-auto px-6">
+          {/* Top banner */}
+          <div className="flex items-center justify-between mb-8">
+            <div className="flex items-center gap-2 px-3 py-1 bg-white/80 backdrop-blur-sm rounded-full text-xs font-medium text-gray-600 border border-gray-200">
+              <span className="text-[12px] flex items-center gap-1">🏠</span>
+              <span>Dream • Search • Own</span>
+            </div>
+            <div className="flex items-center gap-2 px-3 py-1 bg-white/80 backdrop-blur-sm rounded-full text-xs font-medium text-gray-600 border border-gray-200">
+              <div className="flex -space-x-1">
+                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=32" alt="User" className="w-6 h-6 rounded-full border-2 border-white" />
+                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=32" alt="User" className="w-6 h-6 rounded-full border-2 border-white" />
+              </div>
+              <span className="ml-2 text-[12px]">Trusted by 25k+ Happy Families</span>
+            </div>
+          </div>
+
+          {/* Main hero grid */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+            {/* Left: Content */}
+            <div className="lg:col-span-5 order-2 lg:order-1">
               <motion.h1
-                className="text-4xl md:text-5xl font-bold leading-tight mb-6 max-w-xl"
-                initial={{ y: 60, opacity: 0 }}
+                className="text-5xl md:text-7xl font-bold leading-tight mb-6 text-black"
+                initial={{ y: 40, opacity: 0 }}
                 whileInView={{ y: 0, opacity: 1 }}
                 viewport={{ once: true }}
-                transition={{
-                  type: "spring",
-                  stiffness: 250,
-                  damping: 70,
-                  mass: 1,
-                  delay: 0.1,
-                }}
+                transition={{ type: "spring", stiffness: 250, damping: 70, mass: 1 }}
               >
-                Tired of Dry <br />
-                <span className="bg-clip-text text-3xl text-transparent bg-linear-to-r from-indigo-300 to-indigo-400">
-                  Irritated Skin? Restore Your Skin Barrier Fast
-                </span>
+                Discover Spaces{" "}
+                <span className="relative">
+                  That Feel Like
+                  <span
+                    className="absolute -bottom-1 left-0 right-0 h-2 bg-violet-500/40 rounded-full pointer-events-none"
+                  />
+                </span>{" "}
+                Home
               </motion.h1>
 
               <motion.p
-                className="text-gray-300 max-w-lg mb-8"
-                initial={{ y: 60, opacity: 0 }}
+                className="text-gray-600 text-lg mb-8 max-w-md"
+                initial={{ y: 40, opacity: 0 }}
                 whileInView={{ y: 0, opacity: 1 }}
                 viewport={{ once: true }}
-                transition={{
-                  type: "spring",
-                  stiffness: 250,
-                  damping: 70,
-                  mass: 1,
-                  delay: 0.2,
-                }}
+                transition={{ type: "spring", stiffness: 250, damping: 70, mass: 1, delay: 0.1 }}
               >
-                💧 48H Hydration: Lightweight & non-greasy <br />
-                🌿 Barrier Repair: Ceramides & Niacinamide <br />✨
-                Derm-Approved: Oil & fragrance-free
+                Find handpicked properties for rent or sale that match your
+                lifestyle and budget.
               </motion.p>
 
+              {/* Search Bar */}
               <motion.div
-                className="flex flex-col sm:flex-row items-center gap-4 mb-8"
-                initial={{ y: 60, opacity: 0 }}
+                className="flex flex-col sm:flex-row gap-3 bg-white rounded-3xl shadow-xl border border-gray-200 overflow-hidden"
+                initial={{ y: 40, opacity: 0 }}
                 whileInView={{ y: 0, opacity: 1 }}
                 viewport={{ once: true }}
-                transition={{
-                  type: "spring",
-                  stiffness: 250,
-                  damping: 70,
-                  mass: 1,
-                  delay: 0.3,
-                }}
+                transition={{ type: "spring", stiffness: 250, damping: 70, mass: 1, delay: 0.2 }}
               >
-                <a href="https://amzn.to/3U8MLCb" className="w-full sm:w-auto">
-                  <button className="w-36 lg:w-40 h-14 lg:h-15 px-2 lg:px-6 py-2 bg-white hover:bg-gray-300 active:scale-95 transition-all  max-sm:justify-center text-black text-xs lg:text-sm">
-                    Bay now at{" "}
-                    <img
-                      src={amazonLogo}
-                      className="w-20 lg:w-24 h-7 lg:h-8 ml-2"
-                    />
-                  </button>
-                </a>
-              </motion.div>
-
-              <motion.div
-                className="flex sm:inline-flex overflow-hidden items-center max-sm:justify-center text-sm text-gray-200 bg-white/10 rounded"
-                initial={{ y: 60, opacity: 0 }}
-                whileInView={{ y: 0, opacity: 1 }}
-                viewport={{ once: true }}
-                transition={{
-                  type: "spring",
-                  stiffness: 250,
-                  damping: 70,
-                  mass: 1,
-                  delay: 0.1,
-                }}
-              >
-                <div className="flex items-center gap-2 p-2 px-3 sm:px-6.5 hover:bg-white/3 transition-colors">
-                  <ZapIcon className="size-4 text-sky-500" />
-                  <div>
-                    <div>Premium Quality You Can Trust</div>
-                    <div className="text-xs text-gray-400">
-                      Clinically Tested Skincare Excellence
-                    </div>
+                {searchFilters.map((filter) => (
+                  <div key={filter.id} className="flex-1 border-r border-gray-100 last:border-0">
+                    <label className="flex items-center gap-2 px-4 py-2 text-[10px] uppercase font-medium text-gray-500">
+                      {filter.icon} {filter.label}
+                    </label>
+                    <select
+                      className="w-full px-4 py-2 text-sm text-gray-700 bg-transparent focus:outline-none"
+                      defaultValue={filter.placeholder}
+                    >
+                      <option>{filter.placeholder}</option>
+                      {filter.id === "location" && (
+                        <>
+                          <option>Los Angeles, USA</option>
+                          <option>Chicago, Illinois</option>
+                          <option>Austin, Texas</option>
+                          <option>Miami, Florida</option>
+                          <option>Seattle, Washington</option>
+                          <option>Boston, Massachusetts</option>
+                        </>
+                      )}
+                      {filter.id === "type" && (
+                        <>
+                          <option>House</option>
+                          <option>Apartment</option>
+                          <option>Villa</option>
+                          <option>Condo</option>
+                          <option>Townhouse</option>
+                        </>
+                      )}
+                      {filter.id === "price" && (
+                        <>
+                          <option>$500 - $2,000</option>
+                          <option>$2,000 - $3,500</option>
+                          <option>$3,500 - $5,000</option>
+                          <option>$5,000 - $10,000</option>
+                        </>
+                      )}
+                    </select>
                   </div>
-                </div>
-
-                <div className="hidden sm:block h-6 w-px bg-white/6" />
-
-                <div className="flex items-center gap-2 p-2 px-3 sm:px-6.5 hover:bg-white/3 transition-colors">
-                  <CheckIcon className="size-4 text-cyan-500" />
-                  <div>
-                    <div>Fragrance-free</div>
-                    <div className="text-xs text-gray-400">
-                      hydration for healthy skin.
-                    </div>
-                  </div>
-                </div>
+                ))}
+                <button
+                  className="flex-1 sm:flex-none w-auto px-8 py-4 bg-black text-white font-bold rounded-none sm:rounded-l-none sm:rounded-r-3xl hover:bg-gray-800 transition-colors flex items-center justify-center gap-2"
+                >
+                  <SearchIcon className="w-5 h-5" />
+                  <span className="text-sm">Search</span>
+                </button>
               </motion.div>
             </div>
 
-            {/* Right: modern mockup card */}
-            <motion.div
-              className="mx-auto w-full max-w-lg"
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{
-                type: "spring",
-                stiffness: 250,
-                damping: 70,
-                mass: 1,
-                delay: 0.5,
-              }}
-            >
-              <motion.div className="rounded-3xl overflow-hidden border border-white/6 shadow-2xl bg-linear-to-b from-black/50 to-transparent">
-                <div className="relative aspect-16/10 bg-gray-900">
-                  <img
-                    src={hero}
-                    alt="agency-work-preview"
-                    className="w-full h-full object-cover object-center"
-                  />
-
-                  <div className="absolute left-4 top-4 px-3 py-1 rounded-full bg-black/15 backdrop-blur-sm text-xs">
-                    #1 dermatologist-recommended
-                  </div>
-
-                  <div className="absolute right-4 bottom-4">
-                    <button className="inline-flex items-center gap-2 rounded-full px-4 py-2 bg-white/6 backdrop-blur-sm hover:bg-white/10 transition focus:outline-none">
-                      <PlayIcon className="size-4" />
-                      <span className="text-xs">See Details</span>
-                    </button>
+            {/* Right: Hero Image */}
+            <div className="lg:col-span-7 order-1 lg:order-2 relative">
+              <div className="relative aspect-video rounded-3xl overflow-hidden shadow-2xl border border-gray-200">
+                <img
+                  src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=1600&q=80"
+                  alt="Luxury modern home"
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
+                <div className="absolute bottom-6 left-6 right-6">
+                  <div className="flex flex-col md:flex-row justify-between items-end gap-4">
+                    <div className="flex items-center gap-2 px-3 py-1 bg-white/90 backdrop-blur rounded-full text-xs font-medium text-gray-700 shadow-sm">
+                      <span className="w-2 h-2 rounded-full bg-green-500" />
+                      <span>Available for Rent</span>
+                    </div>
+                    <div className="flex items-end gap-2">
+                      <span className="text-3xl font-bold text-white">$4,500</span>
+                      <span className="text-sm text-gray-300">/month</span>
+                    </div>
                   </div>
                 </div>
-              </motion.div>
-
-              <div className="mt-4 flex gap-3 items-center justify-start">
-                {galleryStripImages.map((src, i) => (
-                  <motion.div
-                    key={i}
-                    initial={{ y: 20, opacity: 0 }}
-                    whileInView={{ y: 0, opacity: 1 }}
-                    viewport={{ once: true }}
-                    transition={{
-                      type: "spring",
-                      stiffness: 250,
-                      damping: 70,
-                      mass: 1,
-                      delay: 0.1 + i * 0.1,
-                    }}
-                    className="w-14 h-10 rounded-lg overflow-hidden border border-white/6"
-                  >
-                    <img
-                      src={src}
-                      alt="project-thumbnail"
-                      className="w-full h-full object-cover"
-                    />
-                  </motion.div>
-                ))}
-                <motion.div
-                  className="text-sm text-gray-400 ml-2 flex items-center gap-2"
-                  initial={{ y: 60, opacity: 0 }}
-                  whileInView={{ y: 0, opacity: 1 }}
-                  viewport={{ once: true }}
-                  transition={{
-                    type: "spring",
-                    stiffness: 250,
-                    damping: 70,
-                    mass: 1,
-                    delay: 0.2,
-                  }}
-                >
-                  <div className="relative flex h-3.5 w-3.5 items-center justify-center">
-                    <span className="absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75 animate-ping duration-300" />
-
-                    <span className="relative inline-flex size-2 rounded-full bg-green-600" />
-                  </div>
-                  Best Sellers Products
-                </motion.div>
               </div>
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* LOGO MARQUEE */}
-      <motion.section
-        className="border-y border-white/6 bg-white/1 max-md:mt-10"
-        initial={{ y: 60, opacity: 0 }}
-        whileInView={{ y: 0, opacity: 1 }}
-        viewport={{ once: true }}
-        transition={{ type: "spring", stiffness: 250, damping: 70, mass: 1 }}
-      >
-        <div className="max-w-6xl mx-auto px-6">
-          <div className="w-full overflow-hidden py-6">
-            <div className="flex gap-14 items-center justify-center animate-marquee whitespace-nowrap">
-              {trustedLogosText.concat(trustedLogosText).map((logo, i) => (
-                <span
-                  key={i}
-                  className="mx-6 text-sm md:text-base font-semibold text-gray-400 hover:text-gray-300 tracking-wide transition-colors"
-                >
-                  {logo}
-                </span>
-              ))}
-            </div>
+      {/* Trust Badges Section */}
+      <section className="py-12 bg-white border-y border-gray-100">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+            {[
+              {
+                icon: "🏠",
+                title: "Verified Properties",
+                desc: "All properties are verified for your peace of mind.",
+              },
+              {
+                icon: "🛡️",
+                title: "Safe & Secure",
+                desc: "Your safety is our priority in every transaction.",
+              },
+              {
+                icon: "📞",
+                title: "24/7 Support",
+                desc: "Our team is here to help you anytime, anywhere.",
+              },
+              {
+                icon: "⭐",
+                title: "Best Price Guarantee",
+                desc: "Get the best deals at the best prices.",
+              },
+            ].map((badge, i) => (
+              <div
+                key={badge.icon}
+                className="flex flex-col items-center gap-3 text-center"
+                initial={{ y: 40, opacity: 0 }}
+                whileInView={{ y: 0, opacity: 1 }}
+                viewport={{ once: true }}
+                transition={{ type: "spring", stiffness: 250, damping: 70, mass: 1, delay: i * 0.1 }}
+              >
+                <div className="w-12 h-12 rounded-full bg-violet-100 flex items-center justify-center text-2xl">
+                  {badge.icon}
+                </div>
+                <div className="text-xs font-medium text-gray-600 uppercase tracking-wider">
+                  {badge.title}
+                </div>
+                <div className="text-[11px] text-gray-500 leading-relaxed">
+                  {badge.desc}
+                </div>
+              </div>
+            ))}
           </div>
         </div>
-      </motion.section>
+      </section>
     </>
   );
 }
